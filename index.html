@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диетолог-нутрициолог | Профессиональное консультирование</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --beige: #f5f1e8;
+            --light-green: #8a9a5b;
+            --dark-green: #3d5a2a;
+            --brown: #7a6a50;
+            --dark-brown: #5d5340;
+            --white: #ffffff;
+            --shadow: rgba(61, 90, 42, 0.15);
+            
+            /* Темная тема - начальные значения совпадают со светлой */
+            --bg-color: #f5f1e8;
+            --text-color: #5d5340;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --card-bg: #ffffff;
+            --section-bg: rgba(138, 154, 91, 0.05);
+            --footer-bg: #5d5340;
+        }
+        
+        /* Темная тема */
+        body.dark-theme {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --header-bg: rgba(30, 30, 30, 0.95);
+            --card-bg: #2d2d2d;
+            --section-bg: rgba(40, 40, 40, 0.9);
+            --footer-bg: #121212;
+            --beige: #1a1a1a;
+            --dark-brown: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        /* Прелоадер */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2a1f 0%, #0d1811 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .preloader-content {
+            text-align: center;
+            z-index: 10001;
+        }
+        
+        .logo-preloader {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--beige);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-preloader i {
+            margin-right: 15px;
+            color: var(--light-green);
+            font-size: 2.8rem;
+        }
+        
+        .preloader-text {
+            color: var(--beige);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+        
+        .loader {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .loader-inner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--light-green);
+            animation: spin 1.5s linear infinite;
+        }
+        
+        .loader-inner:nth-child(2) {
+            border-top-color: var(--beige);
+            animation: spin 2s linear infinite;
+        }
+        
+        .loader-inner:nth-child(3) {
+            border-top-color: #9abf7f;
+            animation: spin 2.5s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 3D градиентные волны */
+        .gradient-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            overflow: hidden;
+        }
+        
+        .wave-container {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            transform-style: preserve-3d;
+            animation: rotateWaves 30s infinite linear;
+        }
+        
+        .wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 40%;
+            opacity: 0.3;
+            transform-origin: center;
+            animation: waveAnimation 10s infinite ease-in-out;
+        }
+        
+        .wave-1 {
+            background: radial-gradient(circle, #3d5a2a 0%, transparent 70%);
+            transform: translateZ(-100px);
+            animation-delay: 0s;
+        }
+        
+        .wave-2 {
+            background: radial-gradient(circle, #8a9a5b 0%, transparent 70%);
+            transform: translateZ(-50px);
+            animation-delay: -2s;
+        }
+        
+        .wave-3 {
+            background: radial-gradient(circle, #9abf7f 0%, transparent 70%);
+            transform: translateZ(0);
+            animation-delay: -4s;
+        }
+        
+        .wave-4 {
+            background: radial-gradient(circle, #7a6a50 0%, transparent 70%);
+            transform: translateZ(50px);
+            animation-delay: -6s;
+        }
+        
+        .wave-5 {
+            background: radial-gradient(circle, #c8b8a0 0%, transparent 70%);
+            transform: translateZ(100px);
+            animation-delay: -8s;
+        }
+        
+        @keyframes rotateWaves {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        
+        @keyframes waveAnimation {
+            0%, 100% {
+                border-radius: 40%;
+                transform: translateZ(var(--z)) scale(1);
+            }
+            50% {
+                border-radius: 45%;
+                transform: translateZ(calc(var(--z) + 20px)) scale(1.1);
+            }
+        }
+        
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--light-green), var(--beige));
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .percentage {
+            color: var(--beige);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* Навигация */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--header-bg);
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.5s ease;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--light-green);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--dark-green);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--light-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Кнопка смены темы */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(138, 154, 91, 0.1);
+            transform: rotate(30deg);
+        }
+        
+        .theme-toggle .fa-sun {
+            display: none;
+        }
+        
+        body.dark-theme .theme-toggle .fa-moon {
+            display: none;
+        }
+        
+        body.dark-theme .theme-toggle .fa-sun {
+            display: block;
+            color: #ffd700;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            cursor: pointer;
+        }
+        
+        /* Главная секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--beige) 0%, rgba(143, 168, 104, 0.1) 100%);
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--brown);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--light-green), var(--dark-green));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-wave {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: wave 0.5s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes wave {
+            to {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+        
+        .slider-container {
+            flex: 1;
+            max-width: 500px;
+            height: 500px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            animation: fadeInRight 1s ease-out;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide1 {
+            background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+        }
+        
+        .slide2 {
+            background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+        }
+        
+        .slide3 {
+            background-image: url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1464&q=80');
+        }
+        
+        /* Секция "Обо мне" */
+        .about {
+            background: linear-gradient(180deg, var(--beige) 0%, rgba(245, 241, 232, 0.8) 100%);
+            transition: background 0.5s ease;
+        }
+        
+        body.dark-theme .about {
+            background: linear-gradient(180deg, #2a2a2a 0%, rgba(40, 40, 40, 0.8) 100%);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px var(--shadow);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Секция "Услуги" */
+        .services {
+            background-color: var(--section-bg);
+            transition: background-color 0.5s ease;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(61, 90, 42, 0.2);
+        }
+        
+        body.dark-theme .service-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--light-green), var(--dark-green));
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--light-green);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-top: 15px;
+        }
+        
+        /* Секция "Отзывы" */
+        .reviews-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .review-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin: 0 15px;
+            display: none;
+        }
+        
+        .review-card.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .review-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .review-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .slider-btn {
+            background-color: var(--light-green);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slider-btn:hover {
+            background-color: var(--dark-green);
+        }
+        
+        /* Секция FAQ */
+        .faq {
+            background-color: rgba(245, 241, 232, 0.8);
+            transition: background-color 0.5s ease;
+        }
+        
+        body.dark-theme .faq {
+            background-color: rgba(40, 40, 40, 0.8);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark-theme .faq-item {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .faq-question {
+            background-color: var(--card-bg);
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background-color: rgba(138, 154, 91, 0.1);
+        }
+        
+        .faq-answer {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        body.dark-theme .faq-answer {
+            background-color: rgba(50, 50, 50, 0.8);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* Секция "Контакты" */
+        .contact {
+            background: linear-gradient(135deg, rgba(61, 90, 42, 0.9) 0%, rgba(122, 106, 80, 0.9) 100%);
+            color: white;
+        }
+        
+        .contact h2 {
+            color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: white;
+            color: var(--dark-green);
+            transform: translateY(-5px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        body.dark-theme .form-group input,
+        body.dark-theme .form-group textarea {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .contact .btn {
+            background: linear-gradient(to right, var(--beige), #e8e2d1);
+            color: var(--dark-green);
+        }
+        
+        /* Футер */
+        footer {
+            background-color: var(--footer-bg);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+            transition: background-color 0.5s ease;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 50px;
+                max-width: 100%;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .slider-container {
+                max-width: 100%;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .logo-preloader {
+                font-size: 2rem;
+            }
+            
+            .preloader-text {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--card-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .theme-toggle {
+                position: absolute;
+                right: 60px;
+                top: 20px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-preloader {
+                font-size: 1.8rem;
+            }
+            
+            .loader {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .progress-bar {
+                width: 250px;
+            }
+        }
+        
+        /* Декоративные элементы */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            background: linear-gradient(45deg, var(--light-green), var(--brown));
+        }
+        
+        .element1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .element2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 10%;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+        
+        .element3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            left: 80%;
+            animation: float 18s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Прелоадер с 3D градиентными волнами -->
+    <div id="preloader">
+        <div class="gradient-waves">
+            <div class="wave-container">
+                <div class="wave wave-1" style="--z: -100px;"></div>
+                <div class="wave wave-2" style="--z: -50px;"></div>
+                <div class="wave wave-3" style="--z: 0px;"></div>
+                <div class="wave wave-4" style="--z: 50px;"></div>
+                <div class="wave wave-5" style="--z: 100px;"></div>
+            </div>
+        </div>
+        
+        <div class="preloader-content">
+            <div class="logo-preloader">
+                <i class="fas fa-leaf"></i>
+                <span>Диетолог-нутрициолог</span>
+            </div>
+            
+            <div class="loader">
+                <div class="loader-inner"></div>
+                <div class="loader-inner"></div>
+                <div class="loader-inner"></div>
+            </div>
+            
+            <div class="preloader-text">Загружаем здоровые решения для вас...</div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <div class="percentage" id="percentage">0%</div>
+        </div>
+    </div>
+    
+    <!-- Фоновые элементы -->
+    <div class="bg-elements">
+        <div class="bg-element element1"></div>
+        <div class="bg-element element2"></div>
+        <div class="bg-element element3"></div>
+    </div>
+    
+    <!-- Навигация -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo"><i class="fas fa-leaf"></i> Диетолог-нутрициолог</a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                    <li>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                            <i class="fas fa-moon"></i>
+                            <i class="fas fa-sun"></i>
+                        </button>
+                    </li>
+                </ul>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Главная секция -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Профессиональный диетолог-нутрициолог</h1>
+                    <p>Помогу вам обрести здоровые пищевые привычки, составить сбалансированный рацион и достичь желаемых результатов в улучшении самочувствия и внешнего вида.</p>
+                    <a href="#contact" class="btn">Записаться на консультацию</a>
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider">
+                        <div class="slide slide1 active"></div>
+                        <div class="slide slide2"></div>
+                        <div class="slide slide3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Обо мне" -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Обо мне</h2>
+                    <p>Меня зовут Анна Смирнова, я сертифицированный диетолог-нутрициолог с более чем 10-летним опытом работы. Я помогаю людям улучшить их здоровье через правильное питание и индивидуальный подход.</p>
+                    <p>Моя миссия - показать, что здоровое питание может быть вкусным, разнообразным и доступным для каждого. Я противник жестких диет и ограничений, которые вредят организму.</p>
+                    <p>Я закончила Национальный медицинский университет по специальности "Диетология" и постоянно повышаю квалификацию на международных конференциях и семинарах. Мои методы основаны на доказательной медицине и последних научных исследованиях.</p>
+                    <p>В своей работе я учитываю не только физиологические потребности, но и психологические аспекты питания, образ жизни и индивидуальные предпочтения каждого клиента.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Диетолог-нутрициолог">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Услуги" -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Мои услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Первичная консультация</h3>
+                    <p>Полный анализ текущего питания, оценка состояния здоровья, определение целей и составление индивидуального плана питания на 2 недели.</p>
+                    <div class="service-price">5 000 руб.</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Индивидуальный рацион на месяц</h3>
+                    <p>Разработка персонального плана питания на 4 недели с учетом ваших предпочтений, образа жизни и целей. Еженедельные корректировки и поддержка.</p>
+                    <div class="service-price">12 000 руб.</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Программа "Здоровье ЖКТ"</h3>
+                    <p>Специализированный план для нормализации работы желудочно-кишечного тракта, улучшения пищеварения и восстановления микрофлоры кишечника.</p>
+                    <div class="service-price">15 000 руб.</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Спортивная нутрициология</h3>
+                    <p>Разработка питания для спортсменов: набора мышечной массы, снижения жировой прослойки, улучшения спортивных результатов.</p>
+                    <div class="service-price">18 000 руб.</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Детокс-программа</h3>
+                    <p>Очищающий курс питания для выведения токсинов, восстановления энергии и улучшения состояния кожи. Без голоданий и экстремальных ограничений.</p>
+                    <div class="service-price">10 000 руб.</div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Семейная консультация</h3>
+                    <p>Разработка здорового рациона для всей семьи с учетом возрастных особенностей и предпочтений каждого члена семьи.</p>
+                    <div class="service-price">8 000 руб./час</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Отзывы" -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews-slider">
+                <div class="review-card active">
+                    <div class="review-text">
+                        "Анна помогла мне полностью изменить отношение к питанию. Благодаря ее рекомендациям я похудела на 15 кг за 6 месяцев, при этом не голодала и чувствовала себя прекрасно. Теперь у меня больше энергии, улучшилось состояние кожи и общее самочувствие."
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Марина">
+                        <div class="review-info">
+                            <h4>Марина, 34 года</h4>
+                            <p>Результат: -15 кг за 6 месяцев</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-text">
+                        "После обращения к Анне исчезли проблемы с пищеварением, которые мучили меня несколько лет. Она подобрала индивидуальную программу, которая идеально подошла моему организму. Сейчас я чувствую себя легко, энергии стало больше, и я наконец-то понимаю, что такое здоровое питание."
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Алексей">
+                        <div class="review-info">
+                            <h4>Алексей, 41 год</h4>
+                            <p>Улучшение здоровья ЖКТ</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-text">
+                        "Как спортсмену, мне было важно подобрать правильное питание для набора мышечной массы. Анна составила отличный план, который учитывал мои тренировки и цели. За 3 месяца удалось набрать 4 кг мышечной массы при минимальном увеличении жировой прослойки."
+                    </div>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Дмитрий">
+                        <div class="review-info">
+                            <h4>Дмитрий, 28 лет</h4>
+                            <p>Набор мышечной массы</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <span>Сколько времени нужно, чтобы увидеть первые результаты?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Первые положительные изменения в самочувствии появляются уже через 1-2 недели соблюдения рекомендаций. Визуальные изменения (улучшение состояния кожи, снижение веса) становятся заметными через 3-4 недели. Однако каждый организм индивидуален, и сроки могут незначительно отличаться.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Придется ли полностью отказываться от любимых продуктов?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Нет, я не сторонник жестких ограничений. В основе моей методики лежит принцип 80/20: 80% рациона составляют полезные продукты, а 20% могут быть вашими любимыми блюдами. Главное - знать меру и правильно сочетать продукты.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как часто нужно будет консультироваться?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>После первичной консультации я рекомендую встречи раз в 2 недели для коррекции плана питания и решения возникших вопросов. После достижения целей достаточно профилактических консультаций раз в 3-6 месяцев.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Работаете ли вы с людьми, у которых есть хронические заболевания?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, я имею опыт работы с различными заболеваниями (диабет, заболевания ЖКТ, сердечно-сосудистой системы и др.). В таких случаях питание корректируется с учетом рекомендаций лечащего врача и текущего состояния здоровья.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Можно ли получить консультацию онлайн?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, я провожу онлайн-консультации через Zoom, Skype или другие удобные для вас платформы. Это так же эффективно, как и личная встреча, и позволяет работать с клиентами из любого города.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция "Контакты" -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь со мной</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Телефон</h3>
+                            <p>+7 (XXX) XXX-XX-XX</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>dietolog@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Адрес</h3>
+                            <p>г. Москва, ул. Здоровая, д. 15</p>
+                            <p>(консультации проводятся онлайн или по предварительной записи)</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Социальные сети</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-at"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" placeholder="Ваш email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" placeholder="Тема сообщения" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea placeholder="Ваше сообщение" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Профессиональный диетолог-нутрициолог. Все права защищены.</p>
+            <p style="margin-top: 10px;">Информация на сайте носит ознакомительный характер. Проконсультируйтесь со специалистом.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Прелоадер
+        const preloader = document.getElementById('preloader');
+        const progress = document.getElementById('progress');
+        const percentage = document.getElementById('percentage');
+        
+        // Имитация загрузки
+        let width = 0;
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    preloader.classList.add('loaded');
+                    document.body.style.overflow = 'auto';
+                }, 500);
+            } else {
+                width += 1 + Math.random() * 4;
+                if (width > 100) width = 100;
+                
+                progress.style.width = width + '%';
+                percentage.textContent = Math.floor(width) + '%';
+            }
+        }, 50);
+        
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Проверяем сохраненную тему в localStorage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            // Сохраняем выбор темы в localStorage
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Мобильное меню
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Слайдер на главной
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Автопереключение слайдов каждые 5 секунд
+        setInterval(nextSlide, 5000);
+        
+        // Слайдер отзывов
+        const reviewCards = document.querySelectorAll('.review-card');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentReview = 0;
+        
+        function showReview(index) {
+            reviewCards.forEach((card, i) => {
+                card.classList.toggle('active', i === index);
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            currentReview = (currentReview - 1 + reviewCards.length) % reviewCards.length;
+            showReview(currentReview);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentReview = (currentReview + 1) % reviewCards.length;
+            showReview(currentReview);
+        });
+        
+        // FAQ аккордеон
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Анимация волны при клике на кнопки
+        const buttons = document.querySelectorAll('.btn');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const x = e.clientX - e.target.getBoundingClientRect().left;
+                const y = e.clientY - e.target.getBoundingClientRect().top;
+                
+                const wave = document.createElement('span');
+                wave.classList.add('btn-wave');
+                wave.style.left = `${x}px`;
+                wave.style.top = `${y}px`;
+                
+                this.appendChild(wave);
+                
+                setTimeout(() => {
+                    wave.remove();
+                }, 500);
+            });
+        });
+        
+        // Отправка формы (заглушка)
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // В реальном проекте здесь был бы код отправки на сервер
+            alert('Сообщение отправлено! Я свяжусь с вами в ближайшее время.');
+            contactForm.reset();
+        });
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Эффект при скролле для навигации
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'var(--header-bg)';
+                header.style.boxShadow = '0 4px 20px var(--shadow)';
+            } else {
+                header.style.backgroundColor = 'var(--header-bg)';
+                header.style.boxShadow = '0 4px 20px var(--shadow)';
+            }
+        });
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Блокируем прокрутку пока загружается прелоадер
+            document.body.style.overflow = 'hidden';
+            
+            // Показываем первый слайд и первый отзыв
+            showSlide(0);
+            showReview(0);
+            
+            // Добавляем параллакс эффект для фоновых элементов
+            window.addEventListener('mousemove', (e) => {
+                const elements = document.querySelectorAll('.bg-element');
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                elements.forEach((element, index) => {
+                    const speed = 0.1 + index * 0.05;
+                    const x = (mouseX * 20 * speed) - 10;
+                    const y = (mouseY * 20 * speed) - 10;
+                    
+                    element.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+            
+            // Анимация волн в прелоадере
+            const waves = document.querySelectorAll('.wave');
+            waves.forEach((wave, index) => {
+                // Устанавливаем задержку для каждой волны
+                wave.style.animationDelay = `-${index * 2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
